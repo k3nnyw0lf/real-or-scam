@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Real or scam?</title>
+<meta name="claude:search" content="A free scam checker for letters, emails, texts and calls, made for new homeowners. Add a photo or paste the message, see a verdict and a scam-sign percentage with each reason, then copy a ready report and open the right agency's form. English and Spanish. Manila-envelope look with a red rubber-stamp verdict. Also called a scam letter detector or junk mail checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--env:light-dark(#f3c65a,#2b2210);--flap:light-dark(#e6b440,#3a2e14);--paper:light-dark(#fff,#1a160d);--ink:light-dark(#1d1a13,#f6efdd);--soft:light-dark(#5b5342,#c3b797);--line:light-dark(#d9d2c1,#4a3f27);--red:light-dark(#b8122b,#ff7a80);--redbg:light-dark(#b8122b,#c4283c);--mark:light-dark(#ffe9a8,#5a4716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,3.6vw,32px)}h3{font-size:18px;line-height:1.25}
+p{margin:0;max-width:66ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.env{background:var(--env)}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
+.top p{margin-top:8px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:48px;padding:10px 18px;border:2px solid var(--ink);background:transparent;border-radius:6px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.go{background:var(--ink);color:var(--paper)}
+.hot{background:var(--redbg);border-color:var(--redbg);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:8px 14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sheet{background:var(--paper);padding:clamp(16px,2.4vw,28px);box-shadow:0 2px 0 var(--flap),0 14px 30px -18px #0008}
+.stack>*+*{margin-top:14px}
+textarea{width:100%;min-height:104px;padding:12px;border:2px solid var(--line);border-radius:6px;background:var(--paper);font-size:16px;resize:vertical}
+select,input[type=date]{min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:var(--paper);font-size:16px;max-width:100%}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#thumbs img{height:84px;border:2px solid var(--ink)}
+.small{font-size:14.5px;color:var(--soft)}
+.stamp{display:inline-block;color:var(--red);border:4px solid;border-radius:8px;padding:10px 16px;font-weight:900;font-stretch:118%;font-size:clamp(24px,3.6vw,34px);line-height:1.05;transform:rotate(-2.5deg);margin:4px 0 6px}
+.stamp.ok{color:var(--ink)}
+.pct{font-weight:900;font-stretch:120%;font-size:clamp(60px,11vw,104px);line-height:.95;font-variant-numeric:tabular-nums}
+.bar{height:18px;background:var(--mark);position:relative;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--redbg)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+ol.do{margin:0;padding-left:1.3em}ol.do li+li{margin-top:6px}
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.sign{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;align-items:start}
+.sign input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--redbg)}
+.sign b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sign q{display:block;background:var(--mark);padding:2px 6px;margin-top:4px;font-size:15px;overflow-wrap:anywhere;width:fit-content;max-width:100%}
+.sign.on span{font-weight:700}.sign.on q{font-weight:400}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:16px 0;border-top:2px solid var(--flap);align-items:center}
+.ag .btn{min-width:210px}.ag.done h3::after{content:" ✓"}
+#rep{min-height:230px;border-color:var(--flap)}
+.msg{font-weight:700;color:var(--red)}
+.public #photoBox,.public .inapp,.public #check{display:none}
+.other{border-top:1px solid #8886;padding-top:16px}
+.tel{color:inherit;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:760px){.duo,.signs{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr)}.ag .btn,.wide{width:100%}}
+</style></head><body>
+
+<div class="band env"><div class="in">
+ <div class="top"><div><h1 data-t="h1"></h1><p data-t="sub"></p></div>
+  <div class="seg" role="group" aria-label="Language / Idioma"><button id="en" type="button">English</button><button id="es" type="button">Español</button></div></div>
+ <div class="duo">
+  <div class="sheet stack">
+   <div><label class="f" data-t="what"></label><div class="seg" id="ch"></div></div>
+   <div id="photoBox"><input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <button id="pick" type="button" class="go wide" data-t="photo"></button><p class="small" style="margin-top:8px" data-t="cover"></p><div id="thumbs" class="row"></div></div>
+   <div class="inapp"><label class="f" for="msg" data-t="paste"></label><textarea id="msg"></textarea></div>
+   <div class="row"><button id="check" type="button" class="hot wide" data-t="check"></button><button id="stop" type="button" data-t="stop" hidden></button><button id="clear" type="button" data-t="clear"></button></div>
+   <p id="note" class="msg" role="status" hidden></p>
+   <p id="noai" class="small" hidden data-t="noai"></p>
+   <div class="other"><h3 data-t="aiH"></h3><ol class="do" style="margin:8px 0 12px"><li data-t="ai1"></li><li data-t="ai2"></li><li data-t="ai3"></li></ol>
+    <button id="aiB" type="button" class="wide" data-t="aiB"></button><p id="aiM" class="msg" role="status"></p><textarea id="aiT" readonly hidden aria-label="Instructions / Instrucciones"></textarea></div>
+  </div>
+  <div class="sheet stack" aria-live="polite">
+   <p id="ex" class="small" data-t="example"></p>
+   <div id="stamp" class="stamp"></div>
+   <div><span id="pct" class="pct"></span> <b data-t="signsWord"></b></div>
+   <div><div class="bar"><i id="fill"></i></div><div class="ends"><span data-t="few"></span><span data-t="many"></span></div></div>
+   <p id="sum"></p>
+   <p id="qr" hidden></p>
+   <div><h3 data-t="doNow"></h3><ol id="todo" class="do" style="margin-top:8px"></ol></div>
+   <p id="jumpBox" style="font-weight:700"></p><p id="copied2" class="msg"></p>
+  </div>
+ </div></div></div>
+
+<div class="band"><div class="in stack">
+ <h2 data-t="whyH"></h2><p data-t="whyP"></p>
+ <div class="row"><label for="kind"><b data-t="kindQ"></b></label><select id="kind"></select></div>
+ <div id="signs" class="signs"></div>
+ <p class="small" data-t="odds"></p>
+</div></div>
+
+<div class="band env" id="report"><div class="in">
+ <h2 data-t="repH"></h2><p data-t="repP" style="margin:8px 0 20px"></p>
+ <div class="duo">
+  <div class="sheet stack">
+   <div class="row"><label for="topic"><b data-t="topicQ"></b></label><select id="topic"></select></div>
+   <div class="row"><label for="date"><b data-t="dateQ"></b></label><input id="date" type="date"></div>
+   <label class="row" style="cursor:pointer"><input id="fl" type="checkbox" style="width:22px;height:22px"> <b data-t="flQ"></b></label>
+   <div><label class="f" for="rep" data-t="repL"></label><textarea id="rep"></textarea></div>
+   <div class="row"><button id="copy" type="button" data-t="copy"></button><button id="again" type="button" data-t="again"></button></div>
+   <p class="small" data-t="truth"></p>
+  </div>
+  <div><p id="lead" style="font-weight:700;margin-bottom:12px"></p><div id="ags"></div><p id="copied" class="msg" role="status" style="margin-top:12px"></p></div>
+ </div></div></div>
+
+<div class="band"><div class="in duo">
+ <div class="stack"><h2 data-t="stopH"></h2><ul id="stops" style="margin:0;padding-left:1.2em"></ul></div>
+ <div class="stack"><h2 data-t="fineH"></h2><p data-t="fine1"></p><p data-t="fine2"></p><p id="gift" data-t="gift" hidden></p></div>
+</div></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body></html>
